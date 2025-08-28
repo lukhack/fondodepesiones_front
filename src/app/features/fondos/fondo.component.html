@@ -1,0 +1,42 @@
+<section class="panel">
+  <h2>Fondos disponibles</h2>
+  @if (loading) {
+    <div>Cargando...</div>
+  }
+  @if (message) {
+  <app-message-bar
+                   [text]="message"
+                   [type]="message.startsWith('✅') ? 'success' : 'error'"></app-message-bar>
+  }
+  <div class="cards">
+    @for (f of fondos; track f.id) {
+      <div class="card" >
+        <div class="card-header">
+          <div>
+            <h3>{{ f.nombre }}</h3>
+            <small class="chip">{{ f.categoria }}</small>
+          </div>
+          <div class="minimo">
+            {{ typeof f.montoMinimo === 'number' ? f.montoMinimo : 0 | currency:'COP':'symbol':'1.0-0' }}
+          </div>
+        </div>
+
+        <div class="form">
+          <label>Canal</label>
+          <select [(ngModel)]="form[f.id].channel">
+            <option value="EMAIL">EMAIL</option>
+            <option value="SMS">SMS</option>
+          </select>
+
+          <label>Destino</label>
+          <input [(ngModel)]="form[f.id].destination" placeholder="correo@dominio o 3001234567" />
+        </div>
+
+        <div class="actions">
+          <button (click)="subscribe(f)" class="btn primary">Suscribirse</button>
+          <button (click)="cancel(f)" class="btn">Cancelar</button>
+        </div>
+      </div>
+  }
+  </div>
+</section>

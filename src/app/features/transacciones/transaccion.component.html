@@ -1,0 +1,37 @@
+<section class="panel">
+  <h2>Transacciones recientes</h2>
+
+  @if (loading) {
+    <div>Cargando...</div>
+  }
+  @if (message) {
+  <app-message-bar  [text]="message" type="error"></app-message-bar>
+  }
+  @if (!loading && transacciones.length) {
+    <table class="tbl" >
+      <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Fondo</th>
+        <th>Monto</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (t of transacciones; track t.id) {
+          <tr >
+            <td>{{ t.fecha | date:'short' }}</td>
+            <td>{{ t.id }}</td>
+            <td>{{ t.tipo }}</td>
+            <td>{{ t.fondoNombre }}</td>
+            <td>{{ t.monto | currency:'COP':'symbol':'1.0-0' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if (!loading && !transacciones.length){
+    <p *ngIf="!loading && !transacciones.length">Sin transacciones aún.</p>
+  }
+</section>

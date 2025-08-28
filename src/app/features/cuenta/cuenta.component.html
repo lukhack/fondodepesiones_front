@@ -1,0 +1,22 @@
+<section class="panel">
+  <h2>Cuenta</h2>
+  @if (loading) {
+    <div>Cargando...</div>
+  }
+  @if (message) {
+  <app-message-bar  [text]="message" type="error"></app-message-bar>
+  }
+  @if (cuenta) {
+    <div  class="grid-2">
+      <div class="metric">
+        <div class="metric-label">Saldo inicial</div>
+        <div class="metric-value">{{ cuenta.saldoInicial | currency:'COP':'symbol':'1.0-0' }}</div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">Saldo disponible</div>
+        <div class="metric-value available">{{ cuenta.saldoDisponible | currency:'COP':'symbol':'1.0-0' }}</div>
+      </div>
+    </div>
+  }
+</section>

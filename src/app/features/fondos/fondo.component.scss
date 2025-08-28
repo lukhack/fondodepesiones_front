@@ -1,0 +1,11 @@
+.panel{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;background:#fafafa}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.chip{background:#e6efff;color:#0e2a47;padding:2px 8px;border-radius:999px}
+.minimo{color:#444;font-weight:600}
+.form{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 12px}
+.form input,.form select{padding:8px;border-radius:8px;border:1px solid #ccc}
+.actions{display:flex;gap:8px}
+.btn{padding:8px 10px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.btn.primary{background:#0e2a47;color:#fff;border-color:#0e2a47}
